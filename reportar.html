@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Codificación y configuración de vista adaptable para móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportar Caso — Rescate y Adopción Animal</title>
+  <!-- Conecta la hoja de estilos adaptable y del UI Kit -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Encabezado principal con navegación adaptable -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
+      <h1 class="brand-title">Rescate y Adopción Animal</h1>
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">Dashboard</a></li>
+        <li><a href="reportar.html" class="nav-link active">Reportar</a></li>
+        <li><a href="rescates.html" class="nav-link">Rescates</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenedor del formulario dentro de una tarjeta (.card) -->
+  <main class="main-container">
+    <section class="page-header">
+      <h2>Reportar Animal en Riesgo</h2>
+      <p>Complete los datos del avistamiento para registrar un nuevo caso de rescate.</p>
+    </section>
+
+    <article class="card">
+      <div class="card-header">
+        <h3>Registro de Avistamiento</h3>
+        <span class="badge badge-media">Formulario</span>
+      </div>
+      <div class="card-body">
+        <!-- Grilla adaptable para campos de texto y selección -->
+        <form action="#" method="post" class="form-grid">
+          <div class="form-group">
+            <label for="especie" class="form-label">Especie</label>
+            <select id="especie" name="especie" class="form-control">
+              <option value="">Seleccione especie</option>
+              <option value="canino">Canino</option>
+              <option value="felino">Felino</option>
+              <option value="otro">Otro animal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="urgencia" class="form-label">Nivel de urgencia</label>
+            <select id="urgencia" name="urgencia" class="form-control">
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="ubicacion" class="form-label">Ubicación o referencia</label>
+            <input id="ubicacion" name="ubicacion" type="text" class="form-control" placeholder="Ej. Barrio central, cerca del parque">
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="observaciones" class="form-label">Observaciones del estado</label>
+            <input id="observaciones" name="observaciones" type="text" class="form-control" placeholder="Describa condición física o heridas visibles">
+          </div>
+
+          <!-- Botones del UI Kit alineados al final del formulario -->
+          <div class="form-group form-group--full">
+            <div class="card-footer">
+              <button type="reset" class="btn btn-secondary">Limpiar</button>
+              <button type="submit" class="btn btn-primary">Guardar reporte</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
