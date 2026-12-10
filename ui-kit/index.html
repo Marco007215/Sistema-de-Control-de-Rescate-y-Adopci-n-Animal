@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit / Design System - Sistema de Rescate y Adopción</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ui-container">
+    <h1>Design System (UI Kit) — Rescate y Adopción Animal</h1>
+    <p>Catálogo base de componentes reutilizables en CSS3 puro para el sistema.</p>
+  </header>
+
+  <main class="ui-container">
+    <!-- Botones -->
+    <section class="ui-section" aria-labelledby="sec-botones">
+      <h2 id="sec-botones" class="ui-section__title">1. Botones</h2>
+      <div class="ui-row">
+        <button type="button" class="btn btn-primary">Botón Primario</button>
+        <button type="button" class="btn btn-secondary">Botón Secundario</button>
+        <button type="button" class="btn btn-danger">Botón Peligro</button>
+      </div>
+    </section>
+
+    <!-- Formularios -->
+    <section class="ui-section" aria-labelledby="sec-formularios">
+      <h2 id="sec-formularios" class="ui-section__title">2. Campos de Formulario</h2>
+      <form class="form-grid" action="#" method="post">
+        <div class="form-group">
+          <label for="animal-nombre" class="form-label">Nombre o referencia del animal</label>
+          <input id="animal-nombre" name="animal-nombre" type="text" class="form-control" placeholder="Ej. Canino mestizo en parque">
+        </div>
+        <div class="form-group">
+          <label for="nivel-urgencia" class="form-label">Nivel de urgencia</label>
+          <select id="nivel-urgencia" name="nivel-urgencia" class="form-control">
+            <option value="">Seleccione una opción</option>
+            <option value="alta">Urgencia Alta</option>
+            <option value="media">Urgencia Media</option>
+            <option value="baja">Urgencia Baja</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <!-- Alertas / Badges -->
+    <section class="ui-section" aria-labelledby="sec-badges">
+      <h2 id="sec-badges" class="ui-section__title">3. Alertas / Badges de Urgencia</h2>
+      <div class="ui-row">
+        <span class="badge badge-alta">Urgencia Alta</span>
+        <span class="badge badge-media">Urgencia Media</span>
+        <span class="badge badge-baja">Urgencia Baja</span>
+      </div>
+    </section>
+
+    <!-- Tarjetas (Cards) -->
+    <section class="ui-section" aria-labelledby="sec-cards">
+      <h2 id="sec-cards" class="ui-section__title">4. Tarjetas de Casos / Animales</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-header">
+            <h3>Caso #104 — Toby</h3>
+            <span class="badge badge-alta">Urgencia Alta</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Especie:</strong> Canino macho adulto</p>
+            <p><strong>Ubicación:</strong> Sector central, vía principal</p>
+            <p><strong>Estado:</strong> Requiere evaluación veterinaria inmediata.</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Ver ficha</button>
+            <button type="button" class="btn btn-danger">Reportar alerta</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Caso #105 — Luna</h3>
+            <span class="badge badge-media">Urgencia Media</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Especie:</strong> Felino hembra joven</p>
+            <p><strong>Ubicación:</strong> Barrio residencial norte</p>
+            <p><strong>Estado:</strong> Estable, en observación y alimentación.</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-primary">Gestionar adopción</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
