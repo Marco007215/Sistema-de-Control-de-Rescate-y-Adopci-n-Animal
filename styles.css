@@ -1,0 +1,360 @@
+/* 
+   ESTILOS GENERALES Y LAYOUT ADAPTABLE (ACTIVIDAD #6)
+   Organiza el diseño de index.html, reportar.html y rescates.html
+   */
+
+/* Variables de color y diseño: cambias un valor aquí y se actualiza en toda la web */
+:root {
+  --color-primary: #0f4c81;       /* Color principal del sistema */
+  --color-primary-hover: #0b3961; /* Color principal al pasar el mouse */
+  --color-secondary: #2b6cb0;     /* Color secundario para apoyos y enlaces activos */
+  --color-secondary-hover: #1e4e8c;
+
+  --color-success: #15803d;       /* Estado positivo / urgencia baja */
+  --color-success-bg: #dcfce7;
+  --color-warning: #b45309;       /* Estado de precaución / urgencia media */
+  --color-warning-bg: #fef3c7;
+  --color-danger: #b91c1c;        /* Estado crítico / urgencia alta */
+  --color-danger-hover: #991b1b;
+  --color-danger-bg: #fee2e2;
+
+  --bg-page: #f8fafc;             /* Fondo general de la página */
+  --bg-surface: #ffffff;          /* Fondo de tarjetas y cajas de contenido */
+  --bg-subtle: #f1f5f9;           /* Fondo suave para encabezados de tarjeta/tabla */
+  --text-main: #1e293b;           /* Color principal de lectura */
+  --text-muted: #64748b;          /* Color gris para descripciones secundarias */
+  --border-color: #cbd5e1;        /* Color de bordes suaves */
+
+  --font-family-base: "Segoe UI", Roboto, Arial, sans-serif;
+  --radius-sm: 6px;               /* Bordes ligeramente redondeados */
+  --radius-md: 10px;              /* Bordes redondeados para tarjetas */
+  --radius-pill: 999px;           /* Forma de píldora para etiquetas (badges) */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.12);
+  --focus-ring: 0 0 0 3px rgba(43, 108, 176, 0.35); /* Resaltado al enfocar con teclado o clic */
+}
+
+/* Hace que padding y bordes no sumen ancho extra inesperado a las cajas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Base tipográfica y prevención de desplazamiento horizontal accidental */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  line-height: 1.5;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  overflow-x: hidden;
+}
+
+/* --- Barra de navegación (Flexbox: alinea título y menú en fila en escritorio) --- */
+.site-header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active {
+  background-color: var(--color-secondary);
+  outline: none;
+}
+
+/* --- Contenedor principal y encabezados de sección --- */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 2.5rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h2 {
+  margin: 0 0 0.35rem;
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* --- Grillas con CSS Grid (acomodan tarjetas y campos según el espacio) --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.form-group--full {
+  grid-column: 1 / -1; /* Ocupa todo el ancho de la fila en la grilla */
+}
+
+/* --- Tarjetas del UI Kit (estructuran métricas, formularios y listados) --- */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  padding: 0.9rem 1.15rem;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+}
+
+.card-body {
+  padding: 1.1rem 1.15rem;
+  flex: 1; /* Empuja el pie de tarjeta hacia abajo para que todas midan igual */
+}
+
+.card-footer {
+  padding: 0.85rem 1.15rem;
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.metric-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0.25rem 0;
+}
+
+/* --- Controles de formulario del UI Kit --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.form-control:focus,
+.form-control:focus-visible {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: var(--focus-ring);
+}
+
+/* --- Botones del UI Kit --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger-hover);
+}
+
+/* --- Etiquetas de urgencia (Badges) --- */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+.badge-alta {
+  color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.badge-media {
+  color: var(--color-warning);
+  background-color: var(--color-warning-bg);
+}
+
+.badge-baja {
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+/* --- Tabla adaptable (evita que la tabla rompa el ancho de pantalla) --- */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+  background-color: var(--bg-subtle);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES — ADAPTACIÓN A PANTALLAS MÓVILES (< 768px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  /* Apila el menú de navegación de forma vertical en móviles */
+  .navbar,
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-link {
+    display: block;
+    text-align: center;
+  }
+
+  /* Reduce márgenes laterales para aprovechar mejor el ancho en celular */
+  .main-container {
+    padding: 1.15rem 0.85rem 2rem;
+  }
+
+  /* Convierte las grillas en una sola columna y ocupa el 100% del ancho */
+  .dashboard-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  /* Asegura que inputs, botones y contenedores ocupen todo el ancho disponible */
+  .form-group,
+  .form-control,
+  .btn,
+  .table-responsive {
+    width: 100%;
+  }
+
+  /* Apila los botones del pie de tarjeta verticalmente */
+  .card-footer {
+    flex-direction: column;
+  }
+}

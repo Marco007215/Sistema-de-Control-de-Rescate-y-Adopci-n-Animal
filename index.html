@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Codificación y configuración de vista adaptable para móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Rescate y Adopción Animal</title>
+  <!-- Conecta la hoja de estilos adaptable y del UI Kit -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Encabezado principal con navegación adaptable -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
+      <h1 class="brand-title">Rescate y Adopción Animal</h1>
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="reportar.html" class="nav-link">Reportar</a></li>
+        <li><a href="rescates.html" class="nav-link">Rescates</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal del panel de control -->
+  <main class="main-container">
+    <section class="page-header">
+      <h2>Panel General del Refugio</h2>
+      <p>Resumen rápido de casos activos, adopciones y prioridades de atención.</p>
+    </section>
+
+    <!-- Grilla de métricas usando tarjetas (.card) y etiquetas (.badge) del UI Kit -->
+    <section class="dashboard-grid" aria-label="Indicadores principales">
+      <article class="card">
+        <div class="card-header">
+          <h3>Casos Activos</h3>
+          <span class="badge badge-alta">Urgencia Alta</span>
+        </div>
+        <div class="card-body">
+          <p class="metric-value">12</p>
+          <p>Animales en rescate o atención veterinaria inmediata.</p>
+        </div>
+        <div class="card-footer">
+          <a href="rescates.html" class="btn btn-primary">Ver rescates</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>En Observación</h3>
+          <span class="badge badge-media">Urgencia Media</span>
+        </div>
+        <div class="card-body">
+          <p class="metric-value">8</p>
+          <p>Casos estables en recuperación y control periódico.</p>
+        </div>
+        <div class="card-footer">
+          <a href="reportar.html" class="btn btn-secondary">Nuevo reporte</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>Listos / Adoptados</h3>
+          <span class="badge badge-baja">Urgencia Baja</span>
+        </div>
+        <div class="card-body">
+          <p class="metric-value">24</p>
+          <p>Animales recuperados y disponibles o ya adoptados.</p>
+        </div>
+        <div class="card-footer">
+          <a href="rescates.html" class="btn btn-secondary">Explorar casos</a>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

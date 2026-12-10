@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Codificación y configuración de vista adaptable para móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rescates Registrados — Rescate y Adopción Animal</title>
+  <!-- Conecta la hoja de estilos adaptable y del UI Kit -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Encabezado principal con navegación adaptable -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
+      <h1 class="brand-title">Rescate y Adopción Animal</h1>
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">Dashboard</a></li>
+        <li><a href="reportar.html" class="nav-link">Reportar</a></li>
+        <li><a href="rescates.html" class="nav-link active">Rescates</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Listado de casos en tarjeta (.card) con tabla adaptable -->
+  <main class="main-container">
+    <section class="page-header">
+      <h2>Casos de Rescate y Adopción</h2>
+      <p>Seguimiento de reportes registrados y estado actual de cada caso.</p>
+    </section>
+
+    <article class="card">
+      <div class="card-header">
+        <h3>Listado de Casos</h3>
+        <a href="reportar.html" class="btn btn-primary">+ Nuevo reporte</a>
+      </div>
+      <div class="card-body">
+        <!-- Contenedor adaptable para evitar que la tabla desborde en pantallas pequeñas -->
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Animal</th>
+                <th>Sector</th>
+                <th>Urgencia</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#104</td>
+                <td>Toby (Canino)</td>
+                <td>Sector central</td>
+                <td><span class="badge badge-alta">Urgencia Alta</span></td>
+                <td><button type="button" class="btn btn-danger">Atender</button></td>
+              </tr>
+              <tr>
+                <td>#105</td>
+                <td>Luna (Felino)</td>
+                <td>Barrio norte</td>
+                <td><span class="badge badge-media">Urgencia Media</span></td>
+                <td><button type="button" class="btn btn-secondary">Detalle</button></td>
+              </tr>
+              <tr>
+                <td>#106</td>
+                <td>Max (Canino)</td>
+                <td>Parque sur</td>
+                <td><span class="badge badge-baja">Urgencia Baja</span></td>
+                <td><button type="button" class="btn btn-primary">Adoptar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
